@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Valentine’s Day, Kayla 💖</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffd1dc, #ffe6f0, #fff0f5);
+        overflow-x: hidden;
+        color: #5a1230;
+    }
+
+    .container {
+        text-align: center;
+        padding: 60px 20px 120px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        color: #c2185b;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        font-weight: 400;
+        margin-top: 0;
+        color: #7a1b3a;
+    }
+
+    .card {
+        max-width: 600px;
+        margin: 40px auto 0;
+        background: rgba(255,255,255,0.85);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .card p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    .heart {
+        font-size: 2.5rem;
+        color: #e91e63;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0px); }
+    }
+
+    /* Flowers area */
+    .flowers {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    /* Lily */
+    .lily {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+    }
+
+    .lily .petal {
+        position: absolute;
+        width: 40px;
+        height: 80px;
+        background: linear-gradient(#fff, #f5c6d6);
+        border-radius: 50%;
+        top: 20px;
+        left: 40px;
+        transform-origin: bottom center;
+    }
+
+    .lily .petal:nth-child(1) { transform: rotate(0deg); }
+    .lily .petal:nth-child(2) { transform: rotate(60deg); }
+    .lily .petal:nth-child(3) { transform: rotate(120deg); }
+    .lily .petal:nth-child(4) { transform: rotate(180deg); }
+    .lily .petal:nth-child(5) { transform: rotate(240deg); }
+    .lily .petal:nth-child(6) { transform: rotate(300deg); }
+
+    .lily .center {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #f4b400;
+        border-radius: 50%;
+        top: 50px;
+        left: 50px;
+        box-shadow: 0 0 10px rgba(244,180,0,0.7);
+    }
+
+    /* Hibiscus */
+    .hibiscus {
+        position: absolute;
+        width: 130px;
+        height: 130px;
+    }
+
+    .hibiscus .petal {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(#ff4d6d, #ff8fa3);
+        border-radius: 50%;
+        top: 35px;
+        left: 35px;
+        transform-origin: center;
+    }
+
+    .hibiscus .petal:nth-child(1) { transform: rotate(0deg) translateY(-30px); }
+    .hibiscus .petal:nth-child(2) { transform: rotate(72deg) translateY(-30px); }
+    .hibiscus .petal:nth-child(3) { transform: rotate(144deg) translateY(-30px); }
+    .hibiscus .petal:nth-child(4) { transform: rotate(216deg) translateY(-30px); }
+    .hibiscus .petal:nth-child(5) { transform: rotate(288deg) translateY(-30px); }
+
+    .hibiscus .center {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: #ffd166;
+        border-radius: 50%;
+        top: 56px;
+        left: 56px;
+        box-shadow: 0 0 12px rgba(255,209,102,0.8);
+    }
+
+    /* Position flowers */
+    .lily.one { top: 20px; left: 20px; transform: scale(0.8); }
+    .lily.two { bottom: 40px; right: 20px; transform: scale(0.9); }
+
+    .hibiscus.one { top: 40px; right: 30px; transform: scale(0.8); }
+    .hibiscus.two { bottom: 60px; left: 30px; transform: scale(0.9); }
+
+    /* Butterfly */
+    .butterfly {
+        position: absolute;
+        top: 50%;
+        left: -100px;
+        width: 60px;
+        height: 40px;
+        z-index: 3;
+        animation: fly 20s linear infinite;
+    }
+
+    .wing {
+        position: absolute;
+        width: 30px;
+        height: 40px;
+        background: linear-gradient(135deg, #ff7aa2, #ffc1d6);
+        border-radius: 50% 50% 50% 50%;
+    }
+
+    .wing.left {
+        left: 0;
+        transform-origin: right center;
+        animation: flap 0.6s ease-in-out infinite;
+    }
+
+    .wing.right {
+        right: 0;
+        transform-origin: left center;
+        animation: flap 0.6s ease-in-out infinite reverse;
+    }
+
+    @keyframes flap {
+        0% { transform: rotate(0deg); }
+        50% { transform: rotate(20deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    @keyframes fly {
+        0% {
+            transform: translateX(0) translateY(0);
+        }
+        50% {
+            transform: translateX(calc(100vw + 200px)) translateY(-100px);
+        }
+        100% {
+            transform: translateX(calc(100vw + 200px)) translateY(50px);
+        }
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        color: #7a1b3a;
+        opacity: 0.8;
+    }
+
+    .music-hint {
+        margin-top: 20px;
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bg-music" src="Music/dandelions.mp3" loop></audio>
+
+<div class="butterfly">
+    <div class="wing left"></div>
+    <div class="wing right"></div>
+</div>
+
+<div class="flowers">
+    <!-- Lilies -->
+    <div class="lily one">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="lily two">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+
+    <!-- Hibiscus -->
+    <div class="hibiscus one">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="hibiscus two">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Happy Valentine’s Day, Kayla 💕</h1>
+    <h2>You make my world brighter every single day</h2>
+
+    <div class="card">
+        <div class="heart">❤️</div>
+        <p>
+            Buthelezi, this little page is just a small way to say how special you are to me.
+            Like lilies and hibiscus, you bring beauty, warmth, and color into my life.
+        </p>
+        <p>
+            Thank you for your smile, your kindness, for loving me so and all the moments we share.
+            Today is about celebrating our love story — and how much you mean to me.
+            Loving you has been the greatest thrill of my life. No words can truly express or accurately convey how I feel about you. 
+            I can confidently say that you are the love of my life. HAPPY VALENTINES DAY!!! I LOVE YOU. 
+
+        </p>
+        <p>
+            With all my love, always. 💖
+        </p>
+    </div>
+
+    <div class="music-hint">
+        💕 Tap anywhere to play our song
+    </div>
+
+    <footer>
+        Made with love, From your loviee HLUMELO  🌸
+    </footer>
+</div>
+<script>
+    // Get the audio element from the HTML using its ID
+    const music = document.getElementById("bg-music");
+
+    // Set the volume level (range is 0.0 to 1.0)
+    // 0.4 means 40% volume — soft background music
+    music.volume = 0.4;
+
+    // Create a function that will play the music
+    function playMusicOnce() {
+
+        // Attempt to play the audio
+        // .play() returns a Promise in modern browsers
+        music.play()
+            .then(() => {
+                // If playback starts successfully,
+                // remove the click event listener
+                // This prevents the function from running again
+                document.body.removeEventListener("click", playMusicOnce);
+            })
+            .catch(error => {
+                // If the browser blocks playback,
+                // log the error to the console for debugging
+                console.log("Playback prevented:", error);
+            });
+    }
+
+    // Add an event listener to the entire page body
+    // When the user clicks anywhere, playMusicOnce() runs
+    // This satisfies browser autoplay policies
+    document.body.addEventListener("click", playMusicOnce);
+</script>
+
+
+
+</body>
+</html>
